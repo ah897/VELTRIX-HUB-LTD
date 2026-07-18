@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/BBlogoW.png">
+    <title>Veltrix Hub LTD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a1628;
+            --secondary: #4869f4;
+            --accent: #ff6b35;
+            --light: #f0f8ff;
+            --dark: #0a1628;
+            --text: #1a2a3a;
+            --text-light: #5a7a8a;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), #0099cc);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn:hover::after {
+            transform: translateX(100%);
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 18px auto 0;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo img {
+            height: 70px;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.05));
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+            background: linear-gradient(135deg, var(--secondary), #4869f4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            flex: 1;
+            margin-left: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            color: #fff;
+            background: linear-gradient(135deg, var(--secondary), #4869f4);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.25);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(145deg, #0a1628 0%, #1a3a5a 100%);
+            color: #fff;
+            padding: 130px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), #4869f4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.85;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .logo-animation {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .animated-logo {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.9);
+            animation: floatGlow 3s infinite alternate ease-in-out;
+            text-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
+            letter-spacing: 2px;
+        }
+
+        @keyframes floatGlow {
+            0% {
+                transform: translateY(0px) scale(1);
+                opacity: 0.9;
+                text-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
+            }
+            100% {
+                transform: translateY(-14px) scale(1.02);
+                opacity: 1;
+                text-shadow: 0 18px 50px rgba(0, 212, 255, 0.3);
+            }
+        }
+
+        /* Stores */
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .store-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 35px 20px 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid rgba(0, 212, 255, 0.08);
+        }
+
+        .store-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent), var(--secondary));
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .store-card:hover::before {
+            opacity: 1;
+            animation: borderShine 3s ease infinite;
+        }
+
+        @keyframes borderShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .store-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .store-icon {
+            height: 70px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .store-icon img {
+            max-height: 55px;
+            max-width: 100%;
+            filter: grayscale(0.1);
+            transition: var(--transition);
+        }
+
+        .store-card:hover .store-icon img {
+            filter: grayscale(0);
+            transform: scale(1.08);
+        }
+
+        .store-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .store-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Social Media */
+        .social-media {
+            background: linear-gradient(145deg, #0a1628 0%, #1a3a5a 100%);
+            color: #fff;
+        }
+
+        .social-media .section-title h2 {
+            color: #fff;
+        }
+
+        .social-media .section-title p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 38px 20px 32px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            display: block;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--secondary);
+            box-shadow: 0 18px 40px rgba(0, 212, 255, 0.12);
+        }
+
+        .social-icon {
+            font-size: 3.2rem;
+            color: #fff;
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+
+        .social-card:hover .social-icon {
+            transform: scale(1.08);
+            color: var(--secondary);
+        }
+
+        .social-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .social-card p {
+            opacity: 0.75;
+            font-size: 0.95rem;
+        }
+
+        /* About */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 24px;
+            font-size: 1.08rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+            background: linear-gradient(135deg,  #4869f4);
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.04));
+        }
+
+        /* Contact */
+        .contact {
+            background: #f5faff;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 60px;
+        }
+
+        .contact-info,
+        .contact-form {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            margin-right: 20px;
+            color: var(--secondary);
+            font-size: 1.4rem;
+            width: 28px;
+            margin-top: 4px;
+        }
+
+        .business-hours {
+            margin-top: 40px;
+            background: #fff;
+            padding: 28px 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .business-hours h4 {
+            margin-bottom: 16px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .business-hours p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .business-hours p span {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 22px;
+            border: 1px solid #e2edf5;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.12);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: #fff;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-about {
+            max-width: 340px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+        }
+
+        .footer-logo-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+
+        .footer-logo-text span {
+            background: linear-gradient(135deg, var(--secondary), #4869f4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-about p {
+            color: #b0c4d8;
+            line-height: 1.7;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-links h4::after,
+        .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            width: 44px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            bottom: 0;
+            left: 0;
+            border-radius: 4px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 14px;
+        }
+
+        .footer-links ul li a {
+            color: #b0c4d8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: #fff;
+            padding-left: 6px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 16px;
+            color: #b0c4d8;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .footer-contact i {
+            color: var(--secondary);
+            width: 22px;
+            margin-top: 4px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: #8ba1b8;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 22, 40, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 48px 40px;
+            border-radius: 36px;
+            max-width: 460px;
+            width: 92%;
+            text-align: center;
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.2);
+            animation: modalFade 0.4s ease;
+            position: relative;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .modal h3 {
+            font-size: 1.9rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .modal p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .about-image {
+                width: 100%;
+                max-width: 480px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .contact-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav {
+                margin-left: 0;
+                width: 100%;
+            }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 78px;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 20px 24px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+                border-top: 1px solid rgba(0, 212, 255, 0.08);
+                border-radius: 0 0 24px 24px;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            nav ul li {
+                margin: 4px 0;
+            }
+            nav ul li a {
+                padding: 12px 16px;
+                border-radius: 30px;
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            .stores-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+            .footer-about,
+            .footer-links,
+            .footer-contact {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 100px 0 70px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .animated-logo {
+                font-size: 3.2rem;
+            }
+            .section {
+                padding: 70px 0;
+            }
+            .stores-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .modal-content {
+                padding: 36px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="assets/Blogo.png" alt="Veltrix Hub Logo">
+                <div class="logo-text">Veltrix <span>Hub</span></div>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#stores">Our Stores</a></li>
+                    <li><a href="#social">Social Media</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Simple, Reliable &amp; <span>Enjoyable</span> Shopping</h1>
+            <p>Quality products you can trust, delivered right to your doorsteps</p>
+            <a href="#stores" class="btn">Shop Now</a>
+            <div class="logo-animation">
+                <div class="animated-logo">Veltrix Hub</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stores -->
+    <section class="section" id="stores">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Stores</h2>
+                <p>Shop with us across multiple platforms</p>
+            </div>
+            <div class="stores-grid">
+                <div class="store-card" data-store="TikTok">
+                    <div class="store-icon"><img src="assets/tiktok.png" alt="TikTok Shop"></div>
+                    <h3>TikTok Shop</h3>
+                    <p>Trending products and exclusive deals</p>
+                </div>
+                <div class="store-card" onclick="window.open('https://www.ebay.co.uk/usr/vel_2584','_blank')">
+                    <div class="store-icon"><img src="assets/EBay.png" alt="eBay"></div>
+                    <h3>eBay</h3>
+                    <p>Wide selection with competitive pricing</p>
+                </div>
+                <div class="store-card" data-store="Etsy">
+                    <div class="store-icon"><img src="assets/etsy.png" alt="Etsy"></div>
+                    <h3>Etsy</h3>
+                    <p>Handpicked products and exclusive offers</p>
+                </div>
+                <div class="store-card" data-store="Amazon">
+                    <div class="store-icon"><img src="assets/amazon.png" alt="Amazon"></div>
+                    <h3>Amazon</h3>
+                    <p>Fast delivery with Prime benefits</p>
+                </div>
+                <div class="store-card" data-store="Shopify">
+                    <div class="store-icon"><img src="assets/Shopify.png" alt="Shopify"></div>
+                    <h3>Shopify</h3>
+                    <p>Direct from our online store</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="section social-media" id="social">
+        <div class="container">
+            <div class="section-title">
+                <h2>Follow Us</h2>
+                <p>Stay connected with Veltrix Hub</p>
+            </div>
+            <div class="social-grid">
+                <a href="https://www.linkedin.com/company/veltrixhubltd/" target="_blank" rel="noopener" class="social-card">
+                    <div class="social-icon"><i class="fab fa-linkedin"></i></div>
+                    <h3>LinkedIn</h3>
+                    <p>Professional updates and company news</p>
+                </a>
+                <a href="https://x.com/paravonhubltd?s=21" target="_blank" rel="noopener" class="social-card">
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <h3>Twitter</h3>
+                    <p>Latest announcements and promotions</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Veltrix Hub</h2>
+                <p>Learn more about our mission and values</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>We started <strong>Veltrix Hub LTD</strong> with one clear goal: to make shopping simple, reliable, and enjoyable for everyone. In today's fast-paced world, people want quality products they can trust, delivered right to their doorsteps. That's where we come in.</p>
+                    <p>At Veltrix Hub, we bring together a wide range of products from everyday essentials to trending items so you can find everything you need in one place. Whether you shop with us on Amazon, eBay, TikTok Shop, or our Shopify store, we're committed to giving you great value, reliable service, and a seamless shopping experience.</p>
+                    <p>The name <strong>Veltrix Hub</strong> stands for excellence, and that's exactly what we aim to deliver every order, every time. As we continue to grow, our mission remains the same: to provide products that make life easier, better, and more enjoyable for our customers.</p>
+                </div>
+                <div class="about-image">
+                    <img src="assets/BBlogoW.png" alt="Veltrix Hub">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team for any inquiries</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <p>Office 16828, 182-184 High Street North,<br>East Ham, London, United Kingdom, E6 2JA</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <p>+44 203 432 2880</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <p>veltrixhubltd@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="business-hours">
+                        <h4>Business Hours</h4>
+                        <p><span>Monday - Friday:</span> 9AM - 5PM</p>
+                        <p><span>Saturday:</span> 10AM - 3PM</p>
+                        <p><span>Sunday:</span> Closed</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm" action="https://formspree.io/f/xpqvdrrl" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="assets/BBlogoW.png" alt="Veltrix Hub Logo">
+                        <div class="footer-logo-text">Veltrix <span>Hub</span></div>
+                    </div>
+                    <p>Making shopping simple, reliable, and enjoyable for everyone with quality products delivered right to your doorsteps.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#stores">Our Stores</a></li>
+                        <li><a href="#social">Social Media</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="privacy.html" rel="noopener">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Office 16828, 182-184 High Street North, East Ham, London E6 2JA</p>
+                    <p><i class="fas fa-phone"></i> +44 203 432 2880</p>
+                    <p><i class="fas fa-envelope"></i> veltrixhubltd@gmail.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Veltrix Hub LTD. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="storeModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-icon"><i class="fas fa-store"></i></div>
+            <h3 id="modalStoreName">Store Coming Soon</h3>
+            <p>The <span id="storeNameSpan">store</span> is currently not available but will be coming soon! Kindly fill out the form on our contact page and we will update you when this store becomes available.</p>
+            <a href="#contact" class="btn" id="modalContactBtn">Contact Us</a>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Store popup functionality
+        const storeCards = document.querySelectorAll('.store-card[data-store]');
+        const modal = document.getElementById('storeModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalStoreName = document.getElementById('modalStoreName');
+        const storeNameSpan = document.getElementById('storeNameSpan');
+        const modalContactBtn = document.getElementById('modalContactBtn');
+
+        storeCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const storeName = this.getAttribute('data-store');
+                if (!storeName) return;
+                modalStoreName.textContent = `${storeName} Coming Soon`;
+                storeNameSpan.textContent = storeName;
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        modalContactBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 80) {
+                header.style.padding = '4px 0';
+                header.style.background = 'rgba(255,255,255,0.95)';
+            } else {
+                header.style.padding = '12px 0';
+                header.style.background = 'rgba(255,255,255,0.92)';
+            }
+        });
+    </script>
+</body>
+</html>
